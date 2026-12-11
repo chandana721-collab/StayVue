@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="StayVue - Discover elegant stays and manage your hotel reservations.">
+    <title>StayVue | Premium Hotel Booking</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">Stay<span>Vue.</span></a>
+
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#explore">Explore Stays</a>
+                <a href="#myBookings">My Bookings</a>
+                <a href="#about">About Us</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="login-btn" id="loginBtn">Sign In</button>
+                <a href="#explore" class="nav-book-btn">Book a Stay</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <p class="hero-tag">WELCOME TO STAYVUE</p>
+                <h1>Find Your Perfect<br>Place to Stay.</h1>
+                <p class="hero-description">
+                    Discover beautiful destinations, exceptional comfort
+                    and unforgettable stays.
+                </p>
+
+                <a href="#explore" class="hero-btn">
+                    Explore Hotels <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- SEARCH SECTION -->
+        <section class="search-section" id="explore">
+            <div class="section-heading">
+                <p class="section-label">DISCOVER YOUR NEXT DESTINATION</p>
+                <h2>Find Your Perfect Stay</h2>
+                <p>Search for a stay that matches your journey.</p>
+            </div>
+
+            <div class="search-box">
+
+                <div class="search-field">
+                    <label for="destination">
+                        <i class="fa-solid fa-location-dot"></i> Destination
+                    </label>
+                    <input type="text" id="destination" placeholder="Where are you going?">
+                </div>
+
+                <div class="search-field">
+                    <label for="checkin">
+                        <i class="fa-regular fa-calendar"></i> Check-in
+                    </label>
+                    <input type="date" id="checkin">
+                </div>
+
+                <div class="search-field">
+                    <label for="checkout">
+                        <i class="fa-regular fa-calendar-check"></i> Check-out
+                    </label>
+                    <input type="date" id="checkout">
+                </div>
+
+                <div class="search-field">
+                    <label for="guests">
+                        <i class="fa-solid fa-user-group"></i> Guests
+                    </label>
+                    <select id="guests">
+                        <option value="1">1 Guest</option>
+                        <option value="2" selected>2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5">5 Guests</option>
+                        <option value="6">6 Guests</option>
+                    </select>
+                </div>
+
+                <button class="search-btn" id="searchBtn">
+                    Search Stays
+                </button>
+            </div>
+        </section>
+
+        <!-- HOTEL LISTING -->
+        <section class="hotels-section">
+            <div class="section-heading">
+                <p class="section-label">HANDPICKED FOR YOU</p>
+                <h2>Explore Our Stays</h2>
+                <p>Find comfort, luxury and memorable experiences.</p>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="filter-panel">
+
+                <div class="filter-group">
+                    <label for="amenity-filter">Amenities</label>
+                    <select id="amenity-filter">
+                        <option value="all">All Amenities</option>
+                        <option value="Wi-Fi">Free Wi-Fi</option>
+                        <option value="Pool">Swimming Pool</option>
+                        <option value="Restaurant">Restaurant</option>
+                        <option value="Parking">Parking</option>
+                        <option value="Spa">Spa</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="type-filter">Property Type</label>
+                    <select id="type-filter">
+                        <option value="all">All Properties</option>
+                        <option value="Hotel">Hotel</option>
+                        <option value="Resort">Resort</option>
+                        <option value="Villa">Villa</option>
+                        <option value="Boutique">Boutique</option>
+                    </select>
+                </div>
+
+                <div class="filter-group price-filter">
+                    <label for="priceRange">Maximum Price: ₹<span id="priceValue">10000</span></label>
+                    <input type="range" id="priceRange" min="1000" max="10000" step="500" value="10000">
+                </div>
+
+                <div class="filter-group">
+                    <label for="sortSelect">Sort By</label>
+                    <select id="sortSelect">
+                        <option value="recommended">Recommended</option>
+                        <option value="low-high">Price: Low to High</option>
+                        <option value="high-low">Price: High to Low</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+
+                <button class="reset-btn" id="resetFilters">
+                    <i class="fa-solid fa-rotate-left"></i> Reset Filters
+                </button>
+            </div>
+
+            <div class="results-heading">
+                <p id="roomCount">Discover our beautiful stays</p>
+            </div>
+
+            <div class="room-grid" id="roomGrid"></div>
+        </section>
+
+        <!-- MY BOOKINGS SECTION -->
+        <section class="bookings-section" id="myBookings">
+            <div class="section-heading">
+                <p class="section-label">YOUR JOURNEY</p>
+                <h2>My Bookings</h2>
+                <p>Keep track of your reservations in one place.</p>
+            </div>
+
+            <div id="bookingHistory" class="booking-history">
+                <div class="empty-bookings">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <h3>No bookings yet</h3>
+                    <p>Your confirmed reservations will appear here.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section" id="about">
+            <div class="about-content">
+                <p class="section-label">THE STAYVUE EXPERIENCE</p>
+                <h2>Every Stay Tells a Story.</h2>
+                <p>
+                    At StayVue, we believe every journey deserves a beautiful
+                    place to stay. Explore carefully selected destinations
+                    and discover comfort, elegance and memorable experiences.
+                </p>
+                <a href="#explore" class="about-btn">Discover More</a>
+            </div>
+
+            <div class="about-image"></div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <a href="#home" class="logo footer-logo">Stay<span>Vue.</span></a>
+            <p>Discover more. Travel better. Stay beautifully.</p>
+            <p class="copyright">
+                © 2026 StayVue. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- BOOKING MODAL -->
+    <div class="modal" id="bookingModal" role="dialog"
+         aria-modal="true" aria-labelledby="bookingTitle" aria-hidden="true">
+
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal" aria-label="Close">
+                &times;
+            </button>
+
+            <div class="modal-icon">
+                <i class="fa-solid fa-hotel"></i>
+            </div>
+
+            <h2 id="bookingTitle">Booking Summary</h2>
+            <div id="bookingDetails" class="booking-details"></div>
+
+            <button class="search-btn confirm-btn" id="confirmBooking">
+                Confirm Booking
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
